@@ -4,6 +4,15 @@ Proyecto Python para leer archivos LAS, aplicar control de calidad básico,
 normalizar curvas, generar una clasificación ilustrativa basada en Gamma Ray y
 producir perfiles de propiedades elásticas, UCS y esfuerzo simplificado.
 
+## Problema y objetivo
+
+Los registros de pozo suelen llegar como archivos LAS con nemónicos, unidades,
+valores nulos y coberturas de curvas diferentes. Este proyecto muestra un flujo
+reproducible para organizar esos datos, aplicar QC básico y producir una primera
+visualización geocientífica. El objetivo es demostrar Python, manejo de well
+logs, organización de datos geocientíficos y generación de resultados trazables;
+no pretende sustituir una interpretación petrofísica o geomecánica profesional.
+
 > **Alcance importante:** es un prototipo educativo. Sus salidas son estimaciones
 > exploratorias y **no están validadas** para decisiones de perforación,
 > estabilidad de pozo, fracturamiento, inyección, almacenamiento de CO₂ (CCS)
@@ -21,11 +30,15 @@ uv run python main_v2.py
 uv run pytest
 ```
 
+## Datos de ejemplo y reproducibilidad
+
+El repositorio incluye únicamente [`data/example/synthetic_vertical_well.las`](data/example/synthetic_vertical_well.las), un dataset **completamente sintético y ficticio** de un pozo vertical. No contiene datos públicos de un campo real ni datos anonimizados: fue creado solo para ejecutar el ejemplo. Los LAS originales y cualquier resultado derivado privado permanecen fuera de Git mediante `.gitignore`; consulte [`DATA_POLICY.md`](DATA_POLICY.md).
+
 Los CSV, PDF y reportes se crean en `outputs/`, una carpeta ignorada por Git.
 Para indicar otro directorio de entrada o salida:
 
 ```powershell
-uv run python main_v2.py --input-dir C:\ruta\a\mis_las --output-dir C:\ruta\a\mis_resultados
+uv run python main_v2.py --input-dir data/example --output-dir outputs
 ```
 
 ## Qué hace el prototipo
@@ -46,6 +59,16 @@ La configuración y sus límites están en `config/config_v2.yaml`. Consulte
 [`METHODOLOGY.md`](METHODOLOGY.md) y [`REFERENCES.md`](REFERENCES.md) antes de
 modificar correlaciones o interpretar resultados.
 
+## Control de calidad
+
+- Sustitución de valores nulos LAS y convenciones comunes de nulos.
+- Estandarización de profundidad y verificación de monotonía.
+- Conversión documentada de DT/DTS y RHOB cuando la unidad es reconocible.
+- Enmascaramiento de curvas fuera de los rangos QC configurados.
+- Advertencias en el reporte cuando se infieren unidades o faltan curvas.
+- Bloqueo del cálculo de esfuerzos si no se declara TVD y la hipótesis de pozo
+  vertical.
+
 ## Estructura
 
 ```text
@@ -55,6 +78,15 @@ src/                Lógica de procesamiento y visualización
 tests/              Pruebas del caso sintético
 outputs/             Resultados locales generados (ignorado)
 ```
+
+## Resultados producidos
+
+La ejecución genera en `outputs/` un CSV por pozo, un perfil compuesto PDF y un
+reporte de texto/PDF con datos disponibles, conversiones, advertencias, proxies
+elásticos/UCS y el screening de presión/esfuerzo. El siguiente perfil es una
+imagen fiel del resultado producido con el dataset sintético incluido:
+
+![Perfil compuesto del pozo sintético](docs/synthetic_well_screening.png)
 
 ## Datos y licencia
 
@@ -72,5 +104,11 @@ el ejemplo sintético puede usarse bajo la misma licencia.
   geomecánica de yacimiento o de estabilidad de pozo.
 - MD no equivale a TVD. El cálculo de esfuerzo se bloquea si la configuración
   no declara TVD y una hipótesis de pozo vertical.
+
+## Tecnologías utilizadas
+
+Python 3.11, `uv`, `lasio`, `pandas`, `numpy`, `matplotlib`, `PyYAML`, `pytest` y
+`ruff`. La ejecución principal está en `main_v2.py`; la lógica está separada en
+`src/well_log_v2.py` y `src/visualizer_v2.py`.
 
 Las contribuciones deben seguir [`CONTRIBUTING.md`](CONTRIBUTING.md).

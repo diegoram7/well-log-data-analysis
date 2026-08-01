@@ -2,11 +2,28 @@
 .venv/
 .venv-verified/
 .python-runtime/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*
+secrets*
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 .uv-cache/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+*.zip
+*.7z
+*.tar
+*.gz
 .coverage
 htmlcov/
 .ipynb_checkpoints/
@@ -30,5 +47,8 @@ main_v2_description.md
 
 # Editor and operating-system files
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
+$RECYCLE.BIN/
+Desktop.ini
