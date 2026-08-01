@@ -1,0 +1,28 @@
+[project]
+name = "well-logs"
+version = "0.1.0"
+description = "Educational prototype for well-log processing and geomechanics screening"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "lasio>=0.32",
+    "matplotlib>=3.8",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "PyYAML>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

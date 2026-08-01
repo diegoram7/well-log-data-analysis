@@ -1,0 +1,34 @@
+# Python and local tooling
+.venv/
+.venv-verified/
+.python-runtime/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Generated outputs (recreate locally)
+outputs/
+Results_v2/
+Version1/Results/
+
+# Original well data are intentionally private. The single synthetic example
+# below is safe to publish and is required for the documented example.
+data/*
+!data/example/
+data/example/*
+!data/example/synthetic_vertical_well.las
+
+# Historical local work retained on disk but not part of the public prototype
+Version1/
+oldnotebooks/
+main_v2_description.md
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db

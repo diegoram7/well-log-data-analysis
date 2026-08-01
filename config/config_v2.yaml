@@ -1,0 +1,86 @@
+# Educational geomechanics screening configuration.
+# These defaults are intentionally illustrative and require local calibration
+# before use with non-synthetic data.
+input_dir: "data/example"
+output_dir: "outputs"
+export_geomech_csv: true
+
+smooth_curve: true
+smoothing_window: 5
+gr_curve: "GR"
+
+data_qc:
+  gr_api_range: [-20, 500]
+  dt_us_per_ft_range: [30, 400]
+  dts_us_per_ft_range: [50, 800]
+  rhob_g_per_cc_range: [1.0, 4.0]
+
+# Depth must be TVD from a documented datum for stress screening. The included
+# dataset is a fictional vertical well and satisfies this assumption.
+depth:
+  reference_m: 0.0
+  coordinate: "TVD"
+
+lithology_rules:
+  Sandstone:
+    min: 0
+    max: 60
+    color: "gold"
+  Shaly Sand:
+    min: 60
+    max: 90
+    color: "orange"
+  Shale:
+    min: 90
+    max: 500
+    color: "brown"
+
+pore_pressure:
+  mode: "hydrostatic"
+  gradient_mpa_per_m: 0.00981
+  reference_depth_m: 0.0
+  reference_pressure_mpa: 0.0
+  profile: []
+
+elastic:
+  vp_vs_relation:
+    method: "castagna_mudrock"
+    a: 0.8621
+    b: -1.172
+    ratio: 0.5
+
+stress:
+  enabled: true
+  assume_vertical_well: true
+  vertical_stress_reference_mpa: 0.0
+  biot_alpha: 1.0
+  nu_default: 0.25
+  tensile_strength_mpa: 0.0
+  close_to_fracture_proxy_margin_mpa: 0.10
+  stress_contrast_threshold_mpa_per_m: 0.02
+
+ucs:
+  thresholds_mpa:
+    weak: 25.0
+    moderate: 75.0
+  vsh:
+    gr_min_pct: 5
+    gr_max_pct: 95
+  # Illustrative correlations: supply formation-specific, cited calibrations
+  # before interpreting values beyond an educational demonstration.
+  from_e_dyn:
+    a: 2.5
+    b: 5.0
+  from_rhob:
+    a: 90.0
+    b: -160.0
+  from_vsh:
+    sand_mpa: 80.0
+    shale_mpa: 35.0
+
+segmentation:
+  smoothing_samples: 5
+  e_dyn_rel_change: 0.35
+  ucs_rel_change: 0.35
+  stress_rel_change: 0.35
+  min_interval_thickness_m: 2.0
